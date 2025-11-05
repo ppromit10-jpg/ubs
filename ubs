@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About</title>
+<link rel="icon" href="WhatsApp Image 2025-03-26 at 00.43.57_03c77eaf.png">
+<style>
+/* Reset and Base Styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #ffffff;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+/* Background Logos on Both Sides */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  width: 400px;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  opacity: 0.25;
+  z-index: -1;
+}
+
+/* Left-side logo */
+body::before {
+  left: 0;
+  background-image: url('World-Scouting-Symbol.png');
+  transform: translateX(-10%);
+}
+
+/* Right-side logo */
+body::after {
+  right: 0;
+  background-image: url('logobsg.png');
+  transform: translateX(10%) scaleX(1);
+}
+
+
+/* Scrolling Banner (instead of marquee) */
+.banner {
+  overflow: hidden;
+  background: #2563EB;
+  color: #fff;
+  font-weight: bold;
+  padding: 10px;
+  white-space: nowrap;
+}
+.banner p {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll 25s linear infinite;
+}
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Main container */
+main {
+  flex: 1;
+  padding: 30px;
+}
+
+/* About Section */
+.about-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1E3A8A, #2563EB);
+  color: white;
+  padding: 60px 50px;
+  margin-bottom: 50px;
+  border-radius: 40px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Text Content */
+.about-content {
+  flex: 1;
+  min-width: 300px;
+}
+
+.about-content h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.about-content p {
+  font-size: 18px;
+  line-height: 1.9;
+  max-width: 600px;
+  margin-bottom: 25px;
+}
+
+.about-content a {
+  color: #FFD700;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.about-content a:hover {
+  text-decoration: underline;
+}
+
+/* Circular Image on Right */
+.about-section img {
+  flex-shrink: 0;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  background: radial-gradient(circle, rgba(255,215,0,0.7), transparent 70%);
+  padding: 8px; /* space for glow */
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-section img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 60px rgba(255, 215, 0, 0.8);
+}
+
+/* Responsive Layout */
+@media (max-width: 900px) {
+  .about-section {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .about-section img {
+    margin-bottom: 25px;
+  }
+}
+/* Section Title */
+h2.title {
+  text-align: center;
+  color: #1E3A8A;
+  font-size: 34px;
+  margin: 50px 0 30px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Cards Layout */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+.column {
+  flex: 1 1 32%;
+  max-width: 400px;
+}
+.card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.2);
+}
+.card img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+}
+.container {
+  padding: 25px;
+}
+h2.tit {
+  background: #2563EB;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  font-size: 22px;
+  margin-bottom: 15px;
+  border-radius: 14px;
+}
+h2.tit a { color: #fff; text-decoration: none; }
+h2.tit a:hover { text-decoration: underline; }
+.card p {
+  font-size: 16px;
+  color: #444;
+  text-align: justify;
+}
+
+h3.tit {
+  background: #2563EB;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  font-size: 16px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+}
+h3.tit a { color: #fff; text-decoration: none; }
+h3.tit a:hover { text-decoration: underline; }
+.card p {
+  font-size: 16px;
+  color: #444;
+  text-align: justify;
+}
+
+
+/* Notable Alumni Section */
+.alumni {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+.alumni-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  width: 280px;
+  text-align: center;
+  padding: 20px;
+  transition: 0.3s;
+}
+.alumni-card:hover { transform: scale(1.05); }
+.alumni-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+.alumni-card h3 { color: #1E3A8A; margin-bottom: 10px; }
+
+/* Highlights Section */
+.highlights {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 60px;
+  margin: 60px 0;
+  text-align: center;
+}
+
+/* Individual Highlight */
+.highlight {
+  background: white;
+  padding: 20px;
+  width: 230px;
+  border-radius: 12px;
+  box-shadow: none;
+  transition: transform 0.3s ease;
+}
+
+.highlight:hover {
+  transform: translateY(-5px);
+}
+
+/* Text Styling */
+.highlight h3 {
+  font-size: 35px;
+  color: #2E2E2E;
+  margin: 10px 0 5px;
+  font-weight: 700;
+}
+
+.highlight p {
+  font-size: 20px;
+  color: #5a2a83; /* similar purple text color */
+  margin: 0;
+}
+
+/* Events Section */
+.event-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+.event {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  width: 320px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+.event:hover { transform: translateY(-6px); }
+.event img { width: 100%; height: 180px; object-fit: cover; }
+.event .info { padding: 18px; }
+.event h4 { color: #1E3A8A; margin-bottom: 10px; }
+.event p { font-size: 15px; color: #555; }
+
+/* FAQ Accordion */
+.faq {
+  max-width: 900px;
+  margin: 40px auto;
+}
+.faq-item {
+  margin-bottom: 15px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+.faq-item summary {
+  background: #2563EB;
+  color: white;
+  padding: 15px;
+  font-size: 18px;
+  cursor: pointer;
+}
+.faq-item p {
+  padding: 15px;
+  background: #f9f9f9;
+  font-size: 16px;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+  .row, .alumni, .highlights, .event-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .column { width: 95%; max-width: none; }
+}
+
+/* Footer */
+.footer {
+  background: #1E3A8A;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  margin-top: auto;
+  border-top-left-radius: 25px;
+  border-top-right-radius: 25px;
+}
+.footer h2, .footer h3 { margin: 14px 0; font-weight: normal; }
+.footer a { color: #FFD700; font-weight: bold; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.footer p { font-size: 14px; margin-top: 12px; }
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 18px 0;
+}
+.social-links img {
+  width: 32px;
+  transition: transform 0.3s ease;
+}
+.social-links img:hover { transform: scale(1.2); }
+</style>
+</head>
+<body>
+
+<!-- Banner -->
+<div class="banner">
+  <p>****** A heartiest welcome, on behalf of U. B. S. 1st Group, one of the oldest and most renowned Scout Groups. Office: U. B. S. 1st Scout Group, Ground Floor, Rainbow Castle Housing Society, 67, Shibtala Street, Post Office- Bhadrakali, District- Hooghly, 712232. Near Bhadrakali Pragati Sangha, opposite to Bidhan Park. Timings: Every Sunday, evening 03:00-07:00 pm ******</p>
+</div>
+
+<main>
+  <!-- About -->
+  <div class="about-section">
+<img src="shymal.jpg">
+    <h1><u>Greetings</u></h1>
+    <p>
+      A heartiest welcome, on behalf of U. B. S. 1st Group, one of the oldest and most renowned Scout Groups.<br>
+
+Office: 
+U. B. S. 1st Scout Group
+Ground Floor, Rainbow Castle Housing Society 
+67, Shibtala Street,<br> Post Office - Bhadrakali, District- Hooghly, 712232
+Near Bhadrakali Pragati Sangha, opposite to Bidhan Park<br>
+
+Timings: Every  Sunday, evening 16:00 to 18:00 Hours 
+    </p>
+  </div>
+
+  <!-- Administrator -->
+  <h2 class="title">Our Administrator</h2>
+  <div class="row">
+    <div class="column">
+      <div class="card">
+        <img src="ben.png">
+        <div class="container">
+          <h2 class="tit"><a href="https://bsgwb.org/">West Bengal State Association</a></h2>
+          <p>Registered Society under Societies Registrations Act. It is totally voluntary, non-political and secular Organisation. The State Headquarters of the Bharat Scouts and Guides West Bengal  functioned from Regal Building, 5, Government Place North Kolkata-700001</p>
+        </div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="card">
+        <img src="hoog.png">
+        <div class="container">
+          <h2 class="tit"><a href="https://www.facebook.com/bsgwbhooghly/">Hooghly District Association</a></h2>
+          <p>The Bharat Scouts and Guides, Hooghly District Association is part of BSG West Bengal, serving the youth of Hooghly through Scouting and Guiding.
+With its Headquarters at Chinsurah, the association promotes discipline, leadership, and community service among young people. Through camps, trainings, and social projects, BSG Hooghly helps build responsible and confident citizens.</p>
+        </div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="card">
+        <img src="ubs.png">
+        <div class="container">
+          <h2 class="tit"><a href="Uttarpara Bhadrakali Serampore 1st Scout Group.html">U.B.S 1<sup>st</sup> Scout Group</a></h2>
+          <p>The U.B.S. 1st Scout Group is one of the oldest and most renowned Scout Groups, proudly working under the Bharat Scouts and Guides, Hooghly District Association.
+Based in Chinsurah, the group has a long tradition of discipline, teamwork, and service to the community.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notable Alumni -->
+  <h2 class="title">Notable Alumni</h2>
+  <div class="alumni">
+    <div class="alumni-card">
+      <img src="pro.jpg">
+      <h3>Prosenjit Chowdhury</h3>
+      <p>District Commissioner(Scout) of Hooghly District Association & Scout Master of U.B.S 1<sup>st</sup> Scout Group</p>
+    </div>
+    <div class="alumni-card">
+      <img src="deb.png">
+      <h3>Debabrata Dutta</h3>
+      <p>District Organisation Commissioner(Scout) of Hooghly District Association, ASOC West Bengal  State & Assistent Scout Master of U.B.S 1<sup>st</sup> Scout Group</p>
+    </div>
+    <div class="alumni-card">
+      <img src="joy.jpg">
+      <h3>Joydeep Sur</h3>
+      <p>District Headquters Commissioner of Hooghly District Association & ARSL of U.B.S 1<sup>st</sup> Scout Group</p>
+    </div>
+  </div>
+
+ 
+  <h2 class="title">Movement (WOSM) Highlights</h2>
+  <div class="highlights">
+    <div class="highlight">
+      <h3><center><img src="63.png"></center>1907</h3>
+      <p>Established</p>
+    </div>
+    <div class="highlight">
+      <h3><center><img src="60.png"></center>60 million+</h3>
+      <p>Scouts and Volunteers</p>
+    </div>
+    <div class="highlight">
+      <h3><center><img src="61.png"></center>176</h3>
+      <p>National Scout Organizations</p>
+    </div>
+    <div class="highlight">
+      <h3><center><img src="62.png"></center>16 million+</h3>
+      <p>Service Projects and Actions</p>
+    </div>
+  </div>
+
+  <!-- Events -->
+  <h2 class="title">Events & News</h2>
+  <div class="event-row">
+    <div class="event">
+      <img src="jamboree.jpg">
+      <div class="info">
+        <h2 class="tit"><a href="https://bsgevents.in/events">19th National Jamboree</a></h2>
+        <p>19th National Jamboree & Grand Finale of the Diamond Jubilee Jamboree
+Jamboree,23-11-2025 to 29-11-2025<br>
+Place : Lucknow, Uttar Pradesh.<br>
+Last Date to Apply : 15-10-2025</p>
+      </div>
+    </div>
+    <div class="event">
+      <img src="adven.png">
+      <div class="info">
+        <h3 class="tit"><a href="https://bsgevents.in/events">528 NATIONAL ADVENTURE PROGRAMME</a></h3>
+        <p>528 NATIONAL ADVENTURE PROGRAMME, PACHMARHI (MADHYA PRADESH),
+25-10-2025 to 29-10-2025<br>
+
+Place : NAI, PACHMARHI (MADHYA PRADESH)<br>
+
+Last Date to Apply : 29-10-2025</p>
+      </div>
+    </div>
+    <div class="event">
+      <img src="ad.png">
+      <div class="info">
+        <h3 class="tit"><a href="https://bsgevents.in/events">95th NATIONAL ADVENTURE PROGRAMME</a></h3>
+        <p>95th NATIONAL ADVENTURE PROGRAMME,03-11-2025 - 07-11-2025<br>
+
+Place : The Bharat Scouts and Guides National Adventure Institute, Kurseong, Darjeeling, West Bengal.<br>
+
+Last Date to Apply : 07-11-2025</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <h2 class="title">Frequently Asked Questions</h2>
+  <div class="faq">
+    <details class="faq-item">
+      <summary>What is the purpose of Movement?</summary>
+      <p>The purpose of the Movement is to contribute to the development of young people in achieving their full physical, intellectual, emotional, social and spiritual potentials as individuals, as responsible citizens and as members of the local, National and International communities. It is also important to point out that the concept of responsible citizenship, which is one of the fundamental goals of Scouting/Guiding, must be understood in a broad context. Thus, a person is, first and foremost, an individual. This individual is integrated into her community, which is part of a wider political structure (district, province, state, etc.,) the total expression of which is the sovereign state or country. A responsible citizen must be aware of her rights and obligations in relation to the various communities to which she belongs.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is the method of the Movement?</summary>
+      <p>The Method is a system of progressive self- education through:<br><br>
+
+• Promise and Law<br>
+• Learning by Doing<br>
+• Membership of small groups under adult leadership involving progressive discovery and acceptance of responsibility and training towards self-government directed towards the development of character, and the acquisition of competence, self-reliance, dependability and capacities to co-operate and to lead.<br><br>
+
+Progressive and stimulating programmes of various activities based on the interests of the participants including games, useful skills and services to the community taking place largely in an outdoor setting in contact with nature.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How can I apply for admission?</summary>
+      <p>Visit our Online Admission Portal, fill the form, and submit required documents. <a href="https://forms.gle/zwdDnryT7SHzkkxK8">Click Here</a></p>
+    </details>
+  </div>
+</main>
+
+<!-- Footer -->
+<div class="footer">
+  <h2>
+    <a href="About.html">About</a> » 
+    <a href="https://forms.gle/zwdDnryT7SHzkkxK8">Online Admission</a> » 
+    <a href="Gallary.html">Image Gallery</a> » 
+    <a href="Contact.html">Contact Us</a>
+  </h2>
+  <h3>
+    <a href="Uttarpara Bhadrakali Serampore 1st Scout Group.html">U.B.S 1st Scout Group</a> | 
+    <a href="https://www.facebook.com/bsgwbhooghly/" target="_blank" rel="noopener noreferrer">Hooghly District Association</a> | 
+    <a href="https://bsgwb.org/" target="_blank" rel="noopener noreferrer">West Bengal State Association</a> | 
+    <a href="https://www.bsgindia.org/" target="_blank" rel="noopener noreferrer">The Bharat Scouts & Guides</a> | 
+    <a href="https://www.scout.org/" target="_blank" rel="noopener noreferrer">World Organization of the Scout Movement</a>
+  </h3>
+  <p>SOCIAL LINKS</p>
+  <div class="social-links">
+    <a href="https://www.facebook.com/ubs1stgroup2013/" target="_blank" rel="noopener noreferrer">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+    </a>
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="Instagram">
+    </a>
+    <a href="https://www.youtube.com/@uttarparabhadrakaliscoutgr9209" target="_blank" rel="noopener noreferrer">
+      <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube">
+    </a>
+    <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+    </a>
+  </div>
+  <p>Designed by Vishnu Dhiman | Contact: <a href="mailto:ubs1stgroup@gmail.com">ubs1stgroup@gmail.com</a></p>
+  <p>Official Site, &copy; U.B.S 1st Group | All Rights Reserved.</p>
+</div>
+
+</body>
+</html>
